@@ -1,0 +1,52 @@
+# Deploying and editing
+
+The site is a SvelteKit Node server (`adapter-node`): every page is prerendered,
+and the server exists to answer the redirects below. It is built for Coolify on
+the Hetzner server, the same way Root and We Are Thought Fox are.
+
+## Deploy
+
+`.github/workflows/deploy.yml` runs on every push to `main`. It joins the
+tailnet, asks Coolify to deploy, waits for the build, then checks the site
+answers. Before its first run:
+
+1. Create the application in Coolify (Nixpacks, start command `npm start`) and
+   paste its UUID into `APP_UUID`.
+2. Set `SITE_URL` to the address it serves.
+3. Add three repository secrets: `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`,
+   `COOLIFY_TOKEN`.
+
+Until `APP_UUID` and `SITE_URL` are filled in, the run fails at its first step
+with a message saying so. That is deliberate.
+
+## Indexing
+
+Every build carries `<meta name="robots" content="noindex">` unless it is built
+with `INDEXABLE=true`. Set that environment variable on the Coolify app only
+once it serves `robertocarroll.com`. A preview address is then never indexed as
+a copy of the real site.
+
+## Old addresses
+
+`src/hooks.server.js` sends the old Jekyll site's addresses to the new ones
+with a 301:
+
+- `/writing/<slug>` → `/journalism/<slug>`.
+- Journal and work pages whose filename differs from the `slug:` in their front
+  matter. Jekyll used the slug; this site uses the filename. The map is built
+  from the front matter, so **don't remove `slug:` from an old file**.
+- Six carried over from the old site's `_redirects`.
+- `.html` and trailing-slash forms of all of the above.
+
+Not carried over, because the content was not migrated: the scrapbook,
+`/abu-dhabi/`, `/style-guide/`, `/journal/current-status-en-vacances-2014`,
+`/work/news-international` and `/writing/short-story-competition`.
+
+## Editing in the browser
+
+Sveltia CMS is at `/admin/` (`static/admin/`). It signs in through the shared
+Cloudflare Worker, so the site's hostname must be in the Worker's
+`ALLOWED_DOMAINS`. A save commits straight to `main`, which deploys.
+
+Untested until the site has an address. On first use, save one old entry and
+read the commit: no front matter key should disappear.

@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS configuration, following We Are Thought Fox's and Root's.
+#
+# Every front matter key the old Jekyll files carry is declared below, most of
+# them hidden. A key missing from this config is dropped when an entry is
+# saved. `slug` matters most: it is the entry's address on the OLD site, and
+# src/hooks.server.js reads it to redirect that address to the new one.
+#
+# Untested until the site has an address: sign in, save one old entry, and
+# read the commit before trusting it.
+
+backend:
+  name: github
+  repo: wearethoughtfox/robertocarrollv2
+  branch: main
+  # The same Cloudflare Worker that signs editors in to Root's CMS
+  # (https://github.com/sveltia/sveltia-cms-auth). Its ALLOWED_DOMAINS must
+  # include wherever this /admin/ is served from.
+  base_url: https://sveltia-cms-auth.rob-031.workers.dev
+
+# No `publish_mode`: a save commits straight to main, and the push deploys
+# (.github/workflows/deploy.yml). There is one editor.
+
+output:
+  # An optional field left blank is left out of the front matter rather than
+  # written as an empty string.
+  omit_empty_optional_fields: true
+
+# Images are plain files under /static, referenced as /images/name.jpg.
+media_folder: /static/images
+public_folder: /images
+
+# The browser shrinks and converts each upload before it is committed, so a
+# phone photo never reaches the repo at full size.
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+        height: 2048
+  default:
+    config:
+      max_file_size: 26214400
+      slugify_filename: true
+
+# Shared by all three collections.
+#
+# - The filename is the address: /journal/<filename>. Renaming a published
+#   file breaks links to it.
+# - `date` is a plain string on purpose. The old files write dates five
+#   different ways and a date widget would rewrite every one on save.
+# - Bodies are Markdown run through mdsvex, so a `{` or a `<Component />` in
+#   the text is treated as Svelte. Write `&#123;` for a literal brace.
+
+collections:
+  - name: journal
+    label: Journal
+    label_singular: Journal entry
+    folder: /src/lib/collections/journal
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: date
+        label: Date
+        widget: string
+        hint: Year-month-day, such as 2026-11-16.
+        pattern: ['^\d{4}-\d{2}-\d{2}', 'Start with a date like 2026-11-16']
+      - name: excerpt
+        label: Excerpt
+        widget: string
+        required: false
+        hint: One line for the journal list, search results and the RSS feed.
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: top_image, label: Top image (filename in /images), widget: string, required: false }
+      - { name: top_image_caption, label: Top image caption, widget: string, required: false }
+      - { name: body, label: Body, widget: markdown }
+      # Kept so a save doesn't remove them.
+      - { name: slug, widget: hidden }
+      - { name: layout, widget: hidden, default: journal }
+      - { name: categories, widget: hidden, default: [Journal] }
+      - { name: author, widget: hidden }
+      - { name: comments, widget: hidden }
+      - { name: wordpress_id, widget: hidden }
+
+  - name: journalism
+    label: Journalism
+    label_singular: Article
+    folder: /src/lib/collections/journalism
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} ({{publication}})'
+    sortable_fields:
+      fields: [date, title, publication]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: date
+        label: Date
+        widget: string
+        hint: Year-month-day, such as 2026-11-16.
+        pattern: ['^\d{4}-\d{2}-\d{2}', 'Start with a date like 2026-11-16']
+      - { name: publication, label: Publication, widget: string }
+      - name: excerpt
+        label: Excerpt
+        widget: string
+        required: false
+        hint: One line for the journalism list and search results.
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: services, label: Kind of piece, widget: list, required: false }
+      - { name: body, label: Body, widget: markdown }
+      # Kept so a save doesn't remove them.
+      - { name: slug, widget: hidden }
+      - { name: layout, widget: hidden, default: writing }
+      - { name: categories, widget: hidden, default: [Writing] }
+      - { name: author, widget: hidden }
+      - { name: comments, widget: hidden }
+
+  - name: work
+    label: Work
+    label_singular: Project
+    folder: /src/lib/collections/work
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: date
+        label: Date
+        widget: string
+        hint: Year-month-day, such as 2026-11-16.
+        pattern: ['^\d{4}-\d{2}-\d{2}', 'Start with a date like 2026-11-16']
+      - name: excerpt
+        label: Excerpt
+        widget: string
+        required: false
+        hint: One line shown on the work list.
+      - { name: services, label: Services, widget: list, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Body, widget: markdown }
+      # Kept so a save doesn't remove them.
+      - { name: slug, widget: hidden }
+      - { name: layout, widget: hidden, default: work }
+      - { name: categories, widget: hidden, default: [Work] }
+      - { name: author, widget: hidden }
+      - { name: comments, widget: hidden }
+      - { name: wordpress_id, widget: hidden }

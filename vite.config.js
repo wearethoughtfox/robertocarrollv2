@@ -25,7 +25,11 @@ function lastUpdated(path) {
 const config = {
 	plugins: [tokensPlugin(), sveltekit()],
 	define: {
-		__HOME_UPDATED__: JSON.stringify(lastUpdated('src/lib/content/home.md'))
+		__HOME_UPDATED__: JSON.stringify(lastUpdated('src/lib/content/home.md')),
+		// Every build is noindex unless this is set, so a preview address or a
+		// test deploy is never indexed as a copy of the real site. Set
+		// INDEXABLE=true on the production app in Coolify.
+		__INDEXABLE__: JSON.stringify(process.env.INDEXABLE === 'true')
 	},
 	server: {
 		fs: {

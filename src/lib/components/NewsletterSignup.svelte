@@ -20,17 +20,12 @@
 		<button type="submit">Sign up</button>
 	</form>
 {:else}
-	<form class="newsletter-signup" aria-label="Newsletter signup">
-		<label class="sr-only" for="newsletter-email-fallback">Email address</label>
-		<input
-			type="email"
-			name="email"
-			id="newsletter-email-fallback"
-			placeholder="Enter your email"
-			required
-		/>
-		<button type="submit">Subscribe</button>
-	</form>
+	<!-- No newsletter service is connected yet (newsletterUsername in
+	     src/lib/config.js), so ask by email rather than show a form that
+	     goes nowhere. -->
+	<p>
+		<a href="mailto:rob@wearethoughtfox.com?subject=Newsletter">Email me to be added to the list</a>.
+	</p>
 {/if}
 
 <style>

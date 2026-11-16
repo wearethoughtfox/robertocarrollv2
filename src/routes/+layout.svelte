@@ -7,14 +7,24 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import { currentPage } from '../lib/assets/js/store.js';
 	import { navItems } from '$lib/config';
-	import { preloadCode } from '$app/navigation';
+	import { preloadCode, afterNavigate } from '$app/navigation';
+	import { focusHeading } from '@thoughtfox/toolkit/layout/focus-heading.js';
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { siteTitle, siteURL } from '$lib/config.js';
+	import { siteTitle, siteLink } from '$lib/config.js';
 	let { data, children } = $props();
 
 	const transitionIn = { delay: 150, duration: 150 };
 	const transitionOut = { duration: 100 };
+
+	// Move focus to the new page's heading after a client-side navigation.
+	// Called at the top level: inside onMount it never registers.
+	// `main:last-of-type` because the outgoing page's <main> is still in the
+	// document while it fades out.
+	afterNavigate(focusHeading({ selector: 'main:last-of-type h1', fallback: 'main:last-of-type' }));
+
+	// No trailing slash, to match SvelteKit's default routing.
+	const canonical = $derived(siteLink + (data.path === '/' ? '/' : data.path.replace(/\/$/, '')));
 
 	/**
 	 * Updates the global store with the current path. (Used for highlighting
@@ -42,8 +52,13 @@
 		rel="alternate"
 		type="application/rss+xml"
 		title={siteTitle}
-		href="http://{siteURL}/api/rss.xml"
+		href="{siteLink}/api/rss.xml"
 	/>
+	<link rel="canonical" href={canonical} />
+	<!-- Only a build made with INDEXABLE=true may be indexed (see vite.config.js) -->
+	{#if !__INDEXABLE__}
+		<meta name="robots" content="noindex" />
+	{/if}
 </svelte:head>
 
 <!--
