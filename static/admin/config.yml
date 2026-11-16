@@ -56,6 +56,50 @@ media_libraries:
 #   the text is treated as Svelte. Write `&#123;` for a literal brace.
 
 collections:
+  # The three standing pages. A fixed list, not a folder: each one has its
+  # own route (src/routes/now/ and so on), so a new file here would have no
+  # address. The home page is not here; it has Svelte in it
+  # (src/lib/content/home.md) and is edited by hand.
+  - name: pages
+    label: Pages
+    files:
+      - name: now
+        label: Now
+        file: /src/lib/content/pages/now.md
+        format: yaml-frontmatter
+        fields:
+          - { name: title, label: Title, widget: string, hint: The browser tab and search result title. The heading on the page is the first line of the body. }
+          - name: description
+            label: Description
+            widget: string
+            required: false
+            hint: One line for search results. What you are doing now.
+          - { name: body, label: Body, widget: markdown }
+      - name: about
+        label: About
+        file: /src/lib/content/pages/about.md
+        format: yaml-frontmatter
+        fields:
+          - { name: title, label: Title, widget: string, hint: The browser tab and search result title. The heading on the page is the first line of the body. }
+          - name: description
+            label: Description
+            widget: string
+            required: false
+            hint: One line for search results.
+          - { name: body, label: Body, widget: markdown }
+      - name: writing
+        label: Writing
+        file: /src/lib/content/pages/writing.md
+        format: yaml-frontmatter
+        fields:
+          - { name: title, label: Title, widget: string, hint: The browser tab and search result title. The heading on the page is the first line of the body. }
+          - name: description
+            label: Description
+            widget: string
+            required: false
+            hint: One line for search results.
+          - { name: body, label: Body, widget: markdown }
+
   - name: journal
     label: Journal
     label_singular: Journal entry

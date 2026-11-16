@@ -1,11 +1,7 @@
-<svelte:head>
-
-<title>Writing</title>
-<meta
-		name="description"
-		content="Fiction, journalism and current writing projects by Rob Carroll."
-	/>
-</svelte:head>
+---
+title: Writing
+description: Fiction, journalism and current writing projects by Rob Carroll.
+---
 
 # Writing
 

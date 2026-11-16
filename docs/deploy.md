@@ -48,5 +48,9 @@ Sveltia CMS is at `/admin/` (`static/admin/`). It signs in through the shared
 Cloudflare Worker, so the site's hostname must be in the Worker's
 `ALLOWED_DOMAINS`. A save commits straight to `main`, which deploys.
 
+It edits the journal, journalism and work collections, and the Now, About
+and Writing pages (`src/lib/content/pages/`). The home page has Svelte in it
+and is edited by hand in `src/lib/content/home.md`.
+
 Untested until the site has an address. On first use, save one old entry and
 read the commit: no front matter key should disappear.
