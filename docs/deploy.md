@@ -10,7 +10,7 @@ the Hetzner server, the same way Root and We Are Thought Fox are.
 tailnet, asks Coolify to deploy, waits for the build, then checks the site
 answers. Before its first run:
 
-1. Create the application in Coolify (Nixpacks, start command `npm start`) and
+1. Create the application in Coolify (Railpack, start command `npm start`) and
    paste its UUID into `APP_UUID`.
 2. Set `SITE_URL` to the address it serves.
 3. Add three repository secrets: `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`,
@@ -23,8 +23,16 @@ with a message saying so. That is deliberate.
 
 Every build carries `<meta name="robots" content="noindex">` unless it is built
 with `INDEXABLE=true`. Set that environment variable on the Coolify app only
-once it serves `robertocarroll.com`. A preview address is then never indexed as
+once it serves `robertocarroll.com`, available at build time, and redeploy: it
+is read when the site is built, not when it runs. A preview address is then never indexed as
 a copy of the real site.
+
+## Sitemap
+
+`/sitemap.xml` and the readable `/sitemap` page (linked from the footer) are
+both made from `src/lib/server/page-list.js`: the menu, then every post. A new
+post is listed by itself. A new page that isn't in the menu has to be added
+there.
 
 ## Old addresses
 
