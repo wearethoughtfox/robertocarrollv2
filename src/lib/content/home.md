@@ -39,9 +39,7 @@ What am I doing now? See my [now page](/now).
 
 [Email me](mailto:rob@wearethoughtfox.com).
 
-Unoffice hours — [book a call](https://www.wearethoughtfox.com/calls/). Inspired by Matt Webb.
-
-Send anonymous feedback. Inspired by Gwern.
+Unoffice hours — [book a call](https://new.wearethoughtfox.com/calls/). Inspired by Matt Webb.
 
 <style>
 	.home-intro {
