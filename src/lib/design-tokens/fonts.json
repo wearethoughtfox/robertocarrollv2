@@ -1,6 +1,6 @@
 {
 	"title": "Fonts",
-	"description": "Alegreya for body, Atkinson Hyperlegible for headings/UI, Fira Code for code. All self-hosted in static/fonts.",
+	"description": "Alegreya for everything you read, headings included. Atkinson Hyperlegible for labels: navigation, dates and other facts. Fira Code for code. All self-hosted in static/fonts.",
 	"items": [
 		{
 			"name": "Base",
@@ -8,6 +8,10 @@
 		},
 		{
 			"name": "Display",
+			"value": "'Alegreya', Georgia, 'Times New Roman', serif"
+		},
+		{
+			"name": "Label",
 			"value": "'Atkinson Hyperlegible', 'Helvetica Neue', Arial, sans-serif"
 		},
 		{

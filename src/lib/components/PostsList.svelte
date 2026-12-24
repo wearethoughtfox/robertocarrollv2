@@ -22,7 +22,7 @@
 		{#each posts as post}
 			<li>
 				<a href="{basePath}/{post.slug}">{post.title}</a>
-				<time datetime={post.date}>{dateLabel(post.date)}</time>
+				<time class="label" datetime={post.date}>{dateLabel(post.date)}</time>
 			</li>
 		{/each}
 	</ul>
@@ -41,7 +41,7 @@
 								style="ratio: {post.coverWidth} / {post.coverHeight}"
 							/>
 						{/if}
-						<time class="posts-list__date" datetime={post.date}>{dateLabel(post.date)}</time>
+						<time class="posts-list__date label" datetime={post.date}>{dateLabel(post.date)}</time>
 						<h2>
 							{post.title}
 						</h2>
@@ -58,6 +58,7 @@
 
 <style>
 	.posts-list {
+		--label-color: var(--color-dim);
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -72,47 +73,37 @@
 		color: var(--color-darker);
 	}
 
+	.posts-list a:hover,
 	.posts-list a:hover h2 {
 		color: var(--color-accent);
 	}
 
-	.posts-list h2 {
-		font-size: var(--size-step-2);
-	}
-
 	.posts-list__date {
 		display: block;
-		font-size: var(--size-step-00);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--color-dark);
+		margin-block-end: 0.25rem;
 	}
 
 	.posts-list__excerpt {
-		font-style: italic;
-		margin-block-start: var(--space-xs);
+		margin-block-start: 0.25rem;
+		color: var(--color-dim);
 	}
 
-	/* Compact archive list for the journal: title left, date right */
+	/* The journal: one line each between hairlines, title left, date right */
 	.posts-list--archive > li {
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--space-m);
+		max-width: none;
+		padding-block: var(--space-xs);
+		border-block-start: var(--stroke);
 	}
 
 	.posts-list--archive > li + li {
-		margin-block-start: var(--space-s);
-	}
-
-	.posts-list--archive a:hover {
-		color: var(--color-accent);
+		margin-block-start: 0;
 	}
 
 	.posts-list--archive time {
 		flex-shrink: 0;
-		font-size: var(--size-step-00);
-		color: var(--color-dark);
-		font-variant-numeric: tabular-nums;
 	}
 </style>

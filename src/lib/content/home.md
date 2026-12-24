@@ -2,7 +2,7 @@
 	import NewsletterSignup from '$lib/components/NewsletterSignup.svelte'
 </script>
 
-<section class="home-intro" aria-labelledby="home-intro-title">
+<section class="home-intro entrance" aria-labelledby="home-intro-title">
 	<img class="home-intro__mark" src="/images/quincunx-square.jpg" alt="" aria-hidden="true" />
 	<h1 id="home-intro-title">
 		<span>Rob Carroll</span>
@@ -63,10 +63,8 @@ Unoffice hours — [book a call](https://new.wearethoughtfox.com/calls/). Inspir
 		max-width: none;
 		margin: 0;
 		color: inherit;
-		font-family: var(--font-base);
 		font-size: var(--size-step-4);
 		line-height: var(--leading-fine);
-		font-weight: var(--font-bold);
 	}
 
 	.home-intro h1 span {
@@ -80,8 +78,7 @@ Unoffice hours — [book a call](https://new.wearethoughtfox.com/calls/). Inspir
 	.home-intro h1 span:last-child {
 		max-width: 22ch;
 		margin-inline: auto;
-		color: color-mix(in srgb, var(--color-ink) 62%, var(--color-paper));
-		font-weight: var(--font-regular);
+		color: var(--color-dim);
 	}
 
 </style>

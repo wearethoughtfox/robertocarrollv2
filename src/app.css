@@ -23,4 +23,9 @@
 @import '@thoughtfox/toolkit/css/utilities/region.css';
 @import '@thoughtfox/toolkit/css/utilities/visually-hidden.css';
 @import '@thoughtfox/toolkit/css/utilities/text.css';
+@import '@thoughtfox/toolkit/type/utilities/label.css';
 @import '$lib/css/utilities/flow.css';
+
+/* === MOTION (from @thoughtfox/toolkit) === */
+@import '@thoughtfox/toolkit/motion/carry.css';
+@import '@thoughtfox/toolkit/motion/utilities/entrance.css';

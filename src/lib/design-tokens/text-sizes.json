@@ -1,19 +1,19 @@
 {
 	"title": "Text Sizes",
-	"description": "Fluid type scale, min/max in pixels. Base is Step 0 at 15–18px.",
+	"description": "Fluid type scale, min/max in pixels. Base is Step 0 at 18–20px: Alegreya is small for its size, so it needs more than most faces. The site uses four sizes: Step 0 for text, 1 and 2 for headings inside it, 4 for a page title. Labels are separate (variables.css).",
 	"meta": {
 		"scaleGenerator": "https://utopia.fyi/type/calculator/?c=375,15,1.125,1440,18,1.2,10,2,&s=0.75%7C0.5%7C0.25,1.5%7C2%7C3%7C4%7C6,s-l&g=s,l,xl,12"
 	},
 	"items": [
 		{ "name": "Step 000", "min": 11.85, "max": 12.5 },
 		{ "name": "Step 00", "min": 13.33, "max": 15 },
-		{ "name": "Step 0", "min": 15, "max": 18 },
-		{ "name": "Step 1", "min": 16.88, "max": 21.6 },
-		{ "name": "Step 2", "min": 18.98, "max": 25.92 },
-		{ "name": "Step 3", "min": 21.36, "max": 31.1 },
-		{ "name": "Step 4", "min": 24.03, "max": 37.32 },
-		{ "name": "Step 5", "min": 27.03, "max": 44.79 },
-		{ "name": "Step 6", "min": 30.41, "max": 53.75 },
+		{ "name": "Step 0", "min": 18, "max": 20 },
+		{ "name": "Step 1", "min": 20, "max": 22 },
+		{ "name": "Step 2", "min": 22, "max": 26 },
+		{ "name": "Step 3", "min": 25, "max": 31 },
+		{ "name": "Step 4", "min": 29, "max": 38 },
+		{ "name": "Step 5", "min": 32, "max": 45 },
+		{ "name": "Step 6", "min": 36, "max": 54 },
 		{ "name": "Step 7", "min": 34.21, "max": 64.5 },
 		{ "name": "Step 8", "min": 38.49, "max": 77.4 },
 		{ "name": "Step 9", "min": 43.3, "max": 92.88 },

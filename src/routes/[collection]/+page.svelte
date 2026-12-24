@@ -12,6 +12,14 @@
 	<meta data-key="description" name="description" content={siteDescription} />
 </svelte:head>
 
-<h1 class="visually-hidden">{collectionConfig?.label}</h1>
+<h1>{collectionConfig?.label}</h1>
 
-<PostsList posts={data.posts} basePath="/{data.collection}" collection={data.collection} />
+<div class="list">
+	<PostsList posts={data.posts} basePath="/{data.collection}" collection={data.collection} />
+</div>
+
+<style>
+	.list {
+		--flow-space: var(--space-xl);
+	}
+</style>

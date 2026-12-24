@@ -4,7 +4,7 @@
 </script>
 
 <footer class="site-foot">
-	<div class="wrapper repel">
+	<div class="wrapper repel label">
 		<nav aria-label="Footer">
 			<NavItems />
 		</nav>
@@ -26,7 +26,6 @@
 	}
 
 	.site-foot__meta {
-		font-size: var(--size-step-00);
 		max-width: unset;
 	}
 
@@ -42,5 +41,7 @@
 	nav :global(a),
 	.site-foot__meta a {
 		color: var(--color-ink);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.3em;
 	}
 </style>

@@ -1,5 +1,10 @@
 <script>
-	import NavItems from './NavItems.svelte'
+	import { navItems, siteAuthor } from '$lib/config';
+	import { currentPage } from '../assets/js/store';
+	import NavItems from './NavItems.svelte';
+
+	// The name on the left is the way home, so the list doesn't repeat it
+	const items = navItems.filter((item) => item.route !== '/');
 </script>
 
 <a class="skip-link visually-hidden visually-hidden--focusable" href="#main">
@@ -7,9 +12,12 @@
 </a>
 
 <header class="site-head">
-	<div class="wrapper">
+	<div class="wrapper site-head__inner label">
+		<a class="site-head__name" href="/" aria-current={$currentPage === '/' ? 'page' : undefined}>
+			{siteAuthor}
+		</a>
 		<nav aria-label="Main">
-			<NavItems />
+			<NavItems {items} />
 		</nav>
 	</div>
 </header>
@@ -30,31 +38,42 @@
 
 	.site-head {
 		padding-block: var(--space-m);
-		border-block-end: var(--stroke);
+	}
+
+	.site-head__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-xs) var(--space-l);
 	}
 
 	nav :global(ul) {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
-		gap: var(--space-s) var(--space-m);
+		gap: 0 var(--space-m);
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 
+	.site-head__name,
 	nav :global(a) {
+		display: inline-block;
+		padding-block: var(--space-xs);
 		color: var(--color-ink);
 		text-decoration: none;
 	}
 
+	.site-head__name:hover,
 	nav :global(a:hover) {
 		color: var(--color-accent);
 	}
 
 	nav :global(a[aria-current='page']) {
 		text-decoration: underline;
-		text-underline-offset: 0.3em;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.4em;
 		color: var(--color-darker);
 	}
 </style>

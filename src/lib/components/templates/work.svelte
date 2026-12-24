@@ -1,4 +1,6 @@
 <script>
+	import PostHeader from '$lib/components/PostHeader.svelte'
+
 	let { data } = $props()
 
 	const { title, excerpt, date, services } = data.meta
@@ -8,26 +10,44 @@
 </script>
 
 <article class="work-main flow">
-	<h1>{title}</h1>
-	{#if excerpt}
-		<p class="work-excerpt">{excerpt}</p>
-	{/if}
-	<hr />
+	<PostHeader {title} {excerpt}>
+		{#if year}
+			<time datetime={date}>{year}</time>
+		{/if}
+	</PostHeader>
 	<PostContent />
 </article>
 
-<aside class="work-aside">
-	{#if year}
-		<h2>Year</h2>
-		<time datetime={date}>{year}</time>
-	{/if}
-
-	{#if services}
-		<h2>My role</h2>
-		<ul class="work-services">
+{#if services}
+	<aside class="work-aside">
+		<h2 class="label">My role</h2>
+		<ul class="work-services" role="list">
 			{#each services as service}
 				<li>{service}</li>
 			{/each}
 		</ul>
-	{/if}
-</aside>
+	</aside>
+{/if}
+
+<style>
+	.work-aside {
+		--flow-space: var(--space-xl);
+		--label-color: var(--color-dim);
+	}
+
+	.work-aside h2 {
+		margin-block-end: var(--space-s);
+	}
+
+	.work-services {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.work-services li {
+		max-width: none;
+		padding-block: var(--space-xs);
+		border-block-start: var(--stroke);
+	}
+</style>

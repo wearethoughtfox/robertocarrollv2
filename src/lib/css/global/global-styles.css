@@ -17,26 +17,33 @@ body {
 	text-wrap: balance;
 	color: var(--color-darker);
 	font-family: var(--font-display);
-	font-weight: var(--font-bold);
+	font-weight: var(--font-regular);
 }
 
+/* One face, one weight. Size and the space above do the work. */
 h1 {
-	font-size: var(--size-step-5);
+	font-size: var(--size-step-4);
 	max-width: 25ch;
 }
 
 h2 {
-	font-size: var(--size-step-3);
+	font-size: var(--size-step-2);
 	max-width: 30ch;
 }
 
 h3 {
-	font-size: var(--size-step-2);
+	font-size: var(--size-step-1);
 	max-width: 35ch;
 }
 
 :is(h4, h5, h6) {
-	font-size: var(--size-step-1);
+	font-size: var(--size-step-0);
+	font-weight: var(--font-bold);
+}
+
+hr {
+	border: 0;
+	border-block-start: var(--stroke);
 }
 
 small {
@@ -60,8 +67,7 @@ figcaption {
 
 p {
 	overflow-wrap: break-word;
-	hyphens: auto;
-	hyphenate-limit-chars: 6 3 3;
+	text-wrap: pretty;
 }
 
 ins {

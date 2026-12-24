@@ -18,11 +18,11 @@
 
 <data.ReadMe />
 
-<p class="home-updated">Last updated {updated}.</p>
+<p class="home-updated label">Last updated {updated}.</p>
 
 <style>
 	.home-updated {
-		font-size: var(--size-step-00);
-		color: var(--color-dark);
+		--label-color: var(--color-dim);
+		--flow-space: var(--space-xl);
 	}
 </style>

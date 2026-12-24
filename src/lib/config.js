@@ -32,7 +32,7 @@ export const collections = [
 	},
 	{
 		name: 'journal',
-		label: 'Journal'
+		label: 'Blog'
 	}
 ];
 

@@ -1,4 +1,6 @@
 <script>
+	import PostHeader from '$lib/components/PostHeader.svelte'
+
 	let { data } = $props()
 
 	const { title, date, updated, coverImage, coverWidth, coverHeight, categories } = data.meta
@@ -9,6 +11,14 @@
 </script>
 
 <article class="post flow">
+	<PostHeader {title}>
+		<time datetime={date}>{formatDate(date)}</time>
+		{#if updated}
+			<br />
+			Updated <time datetime={updated}>{formatDate(updated)}</time>
+		{/if}
+	</PostHeader>
+
 	{#if coverImage}
 		<img
 			class="cover-image"
@@ -20,24 +30,12 @@
 		/>
 	{/if}
 
-	<h1>{title}</h1>
-
-	<div class="meta">
-		<b>Published:</b>
-		{formatDate(date)}
-		{#if updated}
-			<br />
-			<b>Updated:</b>
-			{formatDate(updated)}
-		{/if}
-	</div>
-
 	<PostContent />
 
 	{#if categories}
-		<aside class="post-footer">
-			<h2>Posted in:</h2>
-			<ul class="post-footer__categories">
+		<aside class="post-footer label">
+			<h2>Posted in</h2>
+			<ul role="list">
 				{#each categories as category}
 					<li>{category}</li>
 				{/each}
@@ -45,3 +43,34 @@
 		</aside>
 	{/if}
 </article>
+
+<style>
+	.post-footer {
+		--flow-space: var(--space-xl);
+		--label-color: var(--color-dim);
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs) var(--space-m);
+		padding-block-start: var(--space-s);
+		border-block-start: var(--stroke);
+	}
+
+	/* A label, not a heading of the post, so it takes the label's look */
+	.post-footer h2 {
+		font: inherit;
+		color: inherit;
+	}
+
+	.post-footer ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs) var(--space-s);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.post-footer li {
+		color: var(--color-ink);
+	}
+</style>
