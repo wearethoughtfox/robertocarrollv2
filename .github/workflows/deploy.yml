@@ -31,8 +31,8 @@ permissions:
 # only reachable from the tailnet. The API token is the secret.
 env:
   COOLIFY_URL: http://100.116.49.103:8000
-  APP_UUID: ''
-  SITE_URL: ''
+  APP_UUID: 'r3wnsic0csdc1gr0xxga2mth'
+  SITE_URL: 'https://robertocarroll.wearethoughtfox.com'
 
 jobs:
   deploy:
