@@ -32,7 +32,7 @@ permissions:
 env:
   COOLIFY_URL: http://100.116.49.103:8000
   APP_UUID: 'r3wnsic0csdc1gr0xxga2mth'
-  SITE_URL: 'https://robertocarroll.wearethoughtfox.com'
+  SITE_URL: 'https://robertocarroll.com'
 
 jobs:
   deploy:
