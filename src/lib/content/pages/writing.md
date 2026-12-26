@@ -19,6 +19,6 @@ It is partly about what gets passed down, partly about what gets buried, and par
 
 ## Journalism
 
-I’ve written journalism for The Guardian, The National and The Wire, including pieces on mirror neurons, Martin Parr, Syrian monasteries, music in Yemen and Syria, travel, technology and parenting.
+I’ve written journalism for The Guardian, The National and The Wire, including pieces on mirror neurons, Martin Parr, Syrian monasteries, music in Yemen, travel, technology and parenting.
 
 You can read selected journalism in the [journalism archive](/journalism).
