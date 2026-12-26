@@ -40,15 +40,19 @@ there.
 with a 301:
 
 - `/writing/<slug>` → `/journalism/<slug>`.
-- Journal and work pages whose filename differs from the `slug:` in their front
+- Journal pages whose filename differs from the `slug:` in their front
   matter. Jekyll used the slug; this site uses the filename. The map is built
   from the front matter, so **don't remove `slug:` from an old file**.
 - Six carried over from the old site's `_redirects`.
+- `/work` and every project → the Thought Fox site: the same project where it has
+  one, otherwise its work page (26 December 2026).
+- The 29 blog posts taken off on 26 December 2026 → `/journal`. Copies are in
+  `archive/`.
 - `.html` and trailing-slash forms of all of the above.
 
 Not carried over, because the content was not migrated: the scrapbook,
-`/abu-dhabi/`, `/style-guide/`, `/journal/current-status-en-vacances-2014`,
-`/work/news-international` and `/writing/short-story-competition`.
+`/abu-dhabi/`, `/style-guide/`, `/journal/current-status-en-vacances-2014`
+and `/writing/short-story-competition`.
 
 ## Editing in the browser
 
@@ -56,7 +60,7 @@ Sveltia CMS is at `/admin/` (`static/admin/`). It signs in through the shared
 Cloudflare Worker, so the site's hostname must be in the Worker's
 `ALLOWED_DOMAINS`. A save commits straight to `main`, which deploys.
 
-It edits the journal, journalism and work collections, and the Now, About
+It edits the journal and journalism collections, and the Now, About
 and Writing pages (`src/lib/content/pages/`). The home page has Svelte in it
 and is edited by hand in `src/lib/content/home.md`.
 

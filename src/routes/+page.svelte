@@ -16,7 +16,7 @@
 	<meta name="description" content={siteDescription} />
 </svelte:head>
 
-<data.ReadMe />
+<data.ReadMe posts={data.posts} />
 
 <p class="home-updated label">Last updated {updated}.</p>
 

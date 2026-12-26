@@ -46,7 +46,7 @@ media_libraries:
       max_file_size: 26214400
       slugify_filename: true
 
-# Shared by all three collections.
+# Shared by both collections.
 #
 # - The filename is the address: /journal/<filename>. Renaming a published
 #   file breaks links to it.
@@ -174,40 +174,3 @@ collections:
       - { name: categories, widget: hidden, default: [Writing] }
       - { name: author, widget: hidden }
       - { name: comments, widget: hidden }
-
-  - name: work
-    label: Work
-    label_singular: Project
-    folder: /src/lib/collections/work
-    extension: md
-    format: yaml-frontmatter
-    create: true
-    slug: '{{slug}}'
-    summary: '{{title}}'
-    sortable_fields:
-      fields: [date, title]
-      default:
-        field: date
-        direction: descending
-    fields:
-      - { name: title, label: Title, widget: string }
-      - name: date
-        label: Date
-        widget: string
-        hint: Year-month-day, such as 2026-11-16.
-        pattern: ['^\d{4}-\d{2}-\d{2}', 'Start with a date like 2026-11-16']
-      - name: excerpt
-        label: Excerpt
-        widget: string
-        required: false
-        hint: One line shown on the work list.
-      - { name: services, label: Services, widget: list, required: false }
-      - { name: tags, label: Tags, widget: list, required: false }
-      - { name: body, label: Body, widget: markdown }
-      # Kept so a save doesn't remove them.
-      - { name: slug, widget: hidden }
-      - { name: layout, widget: hidden, default: work }
-      - { name: categories, widget: hidden, default: [Work] }
-      - { name: author, widget: hidden }
-      - { name: comments, widget: hidden }
-      - { name: wordpress_id, widget: hidden }

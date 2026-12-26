@@ -2,14 +2,10 @@
 	let { posts = [], basePath = '/journal', collection = 'journal' } = $props();
 
 	// Per-collection date treatment:
-	// work        -> "2017"           (year label above the title)
 	// journalism  -> "June 2012"      (month + year label above the title)
 	// journal     -> "1 May 2015"     (full date beside the title, archive-style)
 	const dateLabel = (d) => {
 		const date = new Date(d);
-		if (collection === 'work') {
-			return String(date.getFullYear());
-		}
 		if (collection === 'journalism') {
 			return date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 		}

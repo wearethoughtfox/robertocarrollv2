@@ -6,7 +6,7 @@
 	<title>Sitemap</title>
 	<meta
 		name="description"
-		content="Every page on Rob Carroll's website: work, journalism and the blog."
+		content="Every page on Rob Carroll's website: journalism and the blog."
 	/>
 </svelte:head>
 

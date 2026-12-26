@@ -7,7 +7,7 @@
 
 export const siteTitle = 'Rob Carroll';
 export const siteDescription =
-	'Rob Carroll is a writer who also makes websites. Journalism, web work, and a journal.';
+	'Rob Carroll is a writer who also makes websites. Journalism, fiction and a blog.';
 export const siteURL = 'robertocarroll.com';
 export const siteLink = 'https://robertocarroll.com';
 export const siteAuthor = 'Rob Carroll';
@@ -22,10 +22,6 @@ export const postsPerPage = 10;
 // Define your collections here - each becomes a /{name}/ route automatically.
 // Adding a new collection: add an entry here + create src/lib/collections/{name}/
 export const collections = [
-	{
-		name: 'work',
-		label: 'Work'
-	},
 	{
 		name: 'journalism',
 		label: 'Journalism'
@@ -57,10 +53,6 @@ export const navItems = [
 	{
 		title: 'Journalism',
 		route: '/journalism'
-	},
-	{
-		title: 'Work',
-		route: '/work'
 	},
 	{
 		title: 'About',
