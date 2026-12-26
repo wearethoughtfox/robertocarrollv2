@@ -20,8 +20,17 @@ export const newsletterUsername = 'robertocarroll';
 export const postsPerPage = 10;
 
 // The pieces under "Selected writing" on Home, in this order. Each is
-// 'collection/filename'. A name with no file stops the build.
+// 'collection/filename'. A name with no file stops the build. The short story
+// isn't in a collection, so its details are written out; the excerpt is a line
+// from the story.
 export const selectedWriting = [
+	{
+		href: '/writing/odyssey',
+		title: 'Odyssey',
+		excerpt: '“On a map Cuba and Florida seem close”',
+		publication: 'Short story',
+		date: '2007-02-02'
+	},
 	'journalism/machines-and-memory',
 	'journalism/luddites',
 	'journalism/a-walker-in-the-city',

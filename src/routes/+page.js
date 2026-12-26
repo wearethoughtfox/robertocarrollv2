@@ -8,6 +8,8 @@ export const load = async () => {
 
 		const pieces = await Promise.all(
 			selectedWriting.map(async (path) => {
+				if (typeof path !== 'string') return path;
+
 				const [collection, slug] = path.split('/');
 				const { posts } = await fetchCollection(collection, { limit: -1 });
 				const post = posts.find((p) => p.slug === slug);

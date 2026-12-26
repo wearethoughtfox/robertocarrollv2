@@ -13,7 +13,7 @@
 	</h1>
 </section>
 
-I'm writing my first novel.
+I'm writing my [first novel](/writing).
 
 For work, I make websites through [We Are Thought Fox](https://www.wearethoughtfox.com), the small studio I founded.
 
