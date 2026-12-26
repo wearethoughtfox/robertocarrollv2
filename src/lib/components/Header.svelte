@@ -76,4 +76,18 @@
 		text-underline-offset: 0.4em;
 		color: var(--color-darker);
 	}
+
+	/* Too narrow for one row: the name goes above the menu, both centred. The
+	   smaller gap keeps the menu on one line on most phones. */
+	@media (max-width: 40em) {
+		.site-head__inner {
+			flex-direction: column;
+			align-items: center;
+		}
+
+		nav :global(ul) {
+			justify-content: center;
+			gap: 0 0.75rem;
+		}
+	}
 </style>
