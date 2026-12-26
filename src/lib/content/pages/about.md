@@ -8,9 +8,9 @@ I'm Rob Carroll — a writer who also makes websites. Yorkshire-born, now in the
 
 ## The writing
 
-I'm working on my first novel. My short fiction has appeared in the National Flash Fiction Day Anthology, been long-listed for the Fish Short Story Prize, and reached the group stage of the NYC Midnight Flash Fiction Challenge. [_Odyssey_](/writing/odyssey) was runner-up in the Guardian’s “Time For A Short Story” competition.
+I'm working on my first novel. My short fiction has appeared in the National Flash Fiction Day Anthology, been long-listed for the Fish Short Story Prize, and reached the group stage of the NYC Midnight Flash Fiction Challenge. [_Odyssey_](/writing/odyssey) was runner-up in the Guardian’s “Time For A Short Story” competition and published in Time Out.
 
-I've written journalism for The Guardian, The National, The Wire and Time Out — pieces on everything from mirror neurons to Syrian monasteries, including writing about music in Yemen and Syria — and, for a while, a parenting column. I studied jazz in American literature at Cambridge.
+I've written journalism for The Guardian, The National and The Wire — pieces on everything from mirror neurons to Syrian monasteries, including writing about music in Yemen and Syria — and, for a while, a parenting column. I studied jazz in American literature at Cambridge.
 
 ## The websites
 

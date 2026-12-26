@@ -16,4 +16,4 @@ The sky was an unsympathetic yellow. The sea was dark, frothing white around the
 
 The coastguard orbited them. Sirens howling. Loud hailer wheezing indecipherable demands. All on board the Hippo knew the script. Unflustered they sat ensconced in the cab with the windows firmly shut. Then they waited. At last they succumbed to the bullying and the threats. Shuffling one by one across the isthmus, they left the Hippo. The mechanic skulked at the back. The last I read the Americans had deported him back to Cuba.
 
-_Runner-up in the Guardian’s “Time For A Short Story” competition._
+_Runner-up in the Guardian’s “Time For A Short Story” competition. Published in Time Out._
