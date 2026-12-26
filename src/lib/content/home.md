@@ -1,4 +1,5 @@
 <script>
+	import NewsletterSignup from '$lib/components/NewsletterSignup.svelte'
 	import PostsList from '$lib/components/PostsList.svelte'
 
 	let { posts = [] } = $props()
@@ -25,6 +26,12 @@ What am I doing now? See my [now page](/now).
 </div>
 
 [All posts](/journal)
+
+## Newsletter
+
+My newsletter goes out once a month. It's about writing, reading, music and making. I like to think of it less as a newsletter than a letter typed on an old Olivetti.
+
+<NewsletterSignup />
 
 ## Make contact
 

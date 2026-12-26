@@ -7,20 +7,20 @@
 		class="newsletter-signup"
 		action="https://buttondown.com/api/emails/embed-subscribe/{newsletterUsername}"
 		method="post"
-		target="_blank"
 	>
-		<label class="sr-only" for="newsletter-email">Email address</label>
+		<label class="visually-hidden" for="newsletter-email">Email address</label>
 		<input
 			type="email"
 			name="email"
 			id="newsletter-email"
-			placeholder="you@example.com"
+			placeholder="Your email address"
+			autocomplete="email"
 			required
 		/>
-		<button type="submit">Sign up</button>
+		<button type="submit">Subscribe</button>
 	</form>
 {:else}
-	<!-- No newsletter service is connected yet (newsletterUsername in
+	<!-- No newsletter service is connected (newsletterUsername in
 	     src/lib/config.js), so ask by email rather than show a form that
 	     goes nowhere. -->
 	<p>
@@ -30,26 +30,43 @@
 
 <style>
 	.newsletter-signup {
+		--flow-space: var(--space-s);
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-block: 1.5rem;
+		gap: var(--space-xs);
 	}
 
-	.newsletter-signup input[type='email'] {
+	.newsletter-signup input,
+	.newsletter-signup button {
+		/* The page's text size, so never under the 16px that makes iPhones zoom */
+		font: inherit;
+		min-block-size: 3rem;
+		padding: var(--space-xs) var(--space-s);
+		border: 1px solid var(--color-darker);
+		border-radius: var(--radius-s);
+	}
+
+	.newsletter-signup input {
 		flex: 1 1 14rem;
+		min-inline-size: 0;
+		background: var(--color-white);
+		color: var(--color-ink);
+	}
+
+	.newsletter-signup input::placeholder {
+		color: var(--color-dim);
+		opacity: 1;
 	}
 
 	.newsletter-signup button {
 		flex: 0 0 auto;
+		background: var(--color-darker);
+		color: var(--color-paper);
+		cursor: pointer;
 	}
 
-	.sr-only {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip: rect(0 0 0 0);
-		white-space: nowrap;
+	.newsletter-signup button:hover {
+		border-color: var(--color-ink);
+		background: var(--color-ink);
 	}
 </style>
