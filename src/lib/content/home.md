@@ -45,15 +45,14 @@ Unoffice hours — [book a call](https://www.wearethoughtfox.com/calls/). Inspir
 	}
 
 	.home-intro {
-		margin-block: var(--space-l) var(--space-xl);
-		padding-block: var(--space-m) var(--space-s);
-		color: var(--color-darker);
+		margin-block: var(--space-xl) var(--space-2xl);
+		color: var(--color-black);
 		text-align: center;
 	}
 
 	.home-intro__mark {
 		display: block;
-		width: clamp(4rem, 16vw, 7rem);
+		width: 4.5rem;
 		height: auto;
 		margin-inline: auto;
 		margin-block-end: var(--space-m);
@@ -73,14 +72,18 @@ Unoffice hours — [book a call](https://www.wearethoughtfox.com/calls/). Inspir
 		display: block;
 	}
 
-	.home-intro h1 span:first-child {
-		color: var(--color-darker);
-	}
-
 	.home-intro h1 span:last-child {
 		max-width: 22ch;
 		margin-inline: auto;
-		color: var(--color-dim);
 	}
 
+	/* The writing comes first, so it is a shade darker than the lines below */
+	.home-intro + p {
+		color: var(--color-black);
+	}
+
+	/* Room above each section, so the opening stands on its own */
+	h2 {
+		margin-block-start: clamp(3.5rem, 3rem + 2vw, 5rem);
+	}
 </style>
