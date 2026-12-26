@@ -22,6 +22,9 @@ export async function pageList() {
 		priority: route === '/' ? 1 : isCollection(route) ? 0.7 : 0.8
 	}));
 
+	// Pages that aren't in the menu
+	pages.push({ path: '/writing/odyssey', title: 'Odyssey', group: 'Fiction', priority: 0.7 });
+
 	const inMenu = ({ name }) => navItems.findIndex(({ route }) => route === `/${name}`);
 	const inMenuOrder = [...collections].sort((a, b) => inMenu(a) - inMenu(b));
 

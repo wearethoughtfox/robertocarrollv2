@@ -5,7 +5,7 @@ date: 2008-07-25 19:41:39
 layout: writing
 slug: a-walker-in-the-city
 title: A walker in the city
-publication: The Review
+publication: The Review of The National
 categories:
 - Writing
 tags:

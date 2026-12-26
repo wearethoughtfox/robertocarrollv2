@@ -1,6 +1,6 @@
 <script>
 	import PostsList from '$lib/components/PostsList.svelte'
-	import { collections, siteDescription } from '$lib/config'
+	import { collections, siteDescription, siteTitle } from '$lib/config'
 
 	let { data } = $props()
 
@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-	<title>{collectionConfig?.label}</title>
+	<title>{collectionConfig?.label} | {siteTitle}</title>
 	<meta data-key="description" name="description" content={siteDescription} />
 </svelte:head>
 

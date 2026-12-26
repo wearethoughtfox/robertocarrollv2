@@ -1,10 +1,11 @@
 <script>
+	import { siteTitle } from '$lib/config';
 	// The words are in src/lib/content/pages/now.md, where the CMS edits them.
 	import Content, { metadata } from '$lib/content/pages/now.md';
 </script>
 
 <svelte:head>
-	<title>{metadata.title}</title>
+	<title>{metadata.title} | {siteTitle}</title>
 	{#if metadata.description}
 		<meta name="description" content={metadata.description} />
 	{/if}

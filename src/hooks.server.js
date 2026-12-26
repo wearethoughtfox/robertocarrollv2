@@ -124,7 +124,14 @@ export function handle({ event, resolve }) {
 
 	// The journalism collection lived at /writing/ — slugs are unchanged.
 	// (/writing itself is a page on this site.)
-	if (normalized.startsWith('/writing/')) {
+	// The short story sits under /writing/ here. Its old address was
+	// /writing/short-story-competition, which for a few days in December 2026
+	// was sent on to /journalism/, so browsers may still ask for that one.
+	if (/^\/(writing|journalism)\/short-story-competition$/.test(normalized)) {
+		redirect(301, '/writing/odyssey');
+	}
+
+	if (normalized.startsWith('/writing/') && normalized !== '/writing/odyssey') {
 		redirect(301, normalized.replace('/writing/', '/journalism/'));
 	}
 

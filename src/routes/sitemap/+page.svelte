@@ -1,9 +1,10 @@
 <script>
+	import { siteTitle } from '$lib/config';
 	let { data } = $props();
 </script>
 
 <svelte:head>
-	<title>Sitemap</title>
+	<title>Sitemap | {siteTitle}</title>
 	<meta
 		name="description"
 		content="Every page on Rob Carroll's website: journalism and the blog."

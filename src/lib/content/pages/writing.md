@@ -15,14 +15,10 @@ It is partly about what gets passed down, partly about what gets buried, and par
 
 ## Published fiction
 
-My short fiction won the Guardian short story competition.
+[_Odyssey_](/writing/odyssey) was runner-up in the Guardian’s “Time For A Short Story” competition.
 
 ## Journalism
 
 I’ve written journalism for The Guardian, The National, The Wire and Time Out, including pieces on mirror neurons, Martin Parr, Syrian monasteries, music in Yemen and Syria, travel, technology and parenting.
 
 You can read selected journalism in the [journalism archive](/journalism).
-
-## More coming
-
-This page is intentionally small for now. The work is active, and I’d rather let it grow honestly than pad it out.

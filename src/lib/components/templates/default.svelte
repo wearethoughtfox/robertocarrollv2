@@ -1,4 +1,5 @@
 <script>
+	import Newsletter from '$lib/components/Newsletter.svelte'
 	import PostHeader from '$lib/components/PostHeader.svelte'
 
 	let { data } = $props()
@@ -42,9 +43,23 @@
 			</ul>
 		</aside>
 	{/if}
+
+	<aside class="post-newsletter flow" aria-labelledby="newsletter-title">
+		<h2 id="newsletter-title">Newsletter</h2>
+		<Newsletter />
+	</aside>
 </article>
 
 <style>
+	.post-newsletter {
+		--flow-space: var(--space-xl);
+	}
+
+	/* Back to the page's own rhythm inside it */
+	.post-newsletter > :global(*) {
+		--flow-space: var(--space-s);
+	}
+
 	.post-footer {
 		--flow-space: var(--space-xl);
 		--label-color: var(--color-dim);

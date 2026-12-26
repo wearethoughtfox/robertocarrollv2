@@ -44,6 +44,7 @@ const fetchCollection = async (
 			title: post.title,
 			slug: post.slug,
 			excerpt: post.excerpt,
+			publication: post.publication,
 			coverImage: post.coverImage,
 			coverWidth: post.coverWidth,
 			coverHeight: post.coverHeight,

@@ -39,7 +39,8 @@ there.
 `src/hooks.server.js` sends the old Jekyll site's addresses to the new ones
 with a 301:
 
-- `/writing/<slug>` → `/journalism/<slug>`.
+- `/writing/<slug>` → `/journalism/<slug>`, except the short story:
+  `/writing/short-story-competition` → `/writing/odyssey`.
 - Journal pages whose filename differs from the `slug:` in their front
   matter. Jekyll used the slug; this site uses the filename. The map is built
   from the front matter, so **don't remove `slug:` from an old file**.
@@ -51,8 +52,7 @@ with a 301:
 - `.html` and trailing-slash forms of all of the above.
 
 Not carried over, because the content was not migrated: the scrapbook,
-`/abu-dhabi/`, `/style-guide/`, `/journal/current-status-en-vacances-2014`
-and `/writing/short-story-competition`.
+`/abu-dhabi/`, `/style-guide/`, and `/journal/current-status-en-vacances-2014`.
 
 ## Editing in the browser
 

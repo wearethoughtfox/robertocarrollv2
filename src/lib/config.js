@@ -19,6 +19,17 @@ export const newsletterUsername = 'robertocarroll';
 // Controls how many posts are shown per page on the main blog index pages
 export const postsPerPage = 10;
 
+// The pieces under "Selected writing" on Home, in this order. Each is
+// 'collection/filename'. A name with no file stops the build.
+export const selectedWriting = [
+	'journalism/machines-and-memory',
+	'journalism/luddites',
+	'journalism/a-walker-in-the-city',
+	'journalism/mar-musa-monastery-syria',
+	'journalism/the-mani-greece',
+	'journalism/silent-disco-a-quiet-night-out'
+];
+
 // Define your collections here - each becomes a /{name}/ route automatically.
 // Adding a new collection: add an entry here + create src/lib/collections/{name}/
 export const collections = [

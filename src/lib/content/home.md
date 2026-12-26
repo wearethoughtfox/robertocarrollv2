@@ -1,8 +1,8 @@
 <script>
-	import NewsletterSignup from '$lib/components/NewsletterSignup.svelte'
-	import PostsList from '$lib/components/PostsList.svelte'
+	import Newsletter from '$lib/components/Newsletter.svelte'
+	import SelectedWriting from '$lib/components/SelectedWriting.svelte'
 
-	let { posts = [] } = $props()
+	let { pieces = [] } = $props()
 </script>
 
 <section class="home-intro entrance" aria-labelledby="home-intro-title">
@@ -13,25 +13,23 @@
 	</h1>
 </section>
 
-I'm writing my first novel. My short fiction has appeared in the National Flash Fiction Day Anthology, won a Guardian short story competition, been long-listed for the Fish Short Story Prize, and reached the group stage of the NYC Midnight Flash Fiction Challenge.
+I'm writing my first novel.
 
 For work, I make websites through [We Are Thought Fox](https://www.wearethoughtfox.com), the small studio I founded.
 
 What am I doing now? See my [now page](/now).
 
-## Blog
+## Selected writing
 
-<div class="home-posts">
-	<PostsList posts={posts} />
+<div class="home-selected">
+	<SelectedWriting pieces={pieces} />
 </div>
 
-[All posts](/journal)
+[All journalism](/journalism) · [Blog](/journal)
 
 ## Newsletter
 
-My newsletter goes out once a month. It's about writing, reading, music and making. I like to think of it less as a newsletter than a letter typed on an old Olivetti.
-
-<NewsletterSignup />
+<Newsletter />
 
 ## Make contact
 
@@ -40,7 +38,7 @@ My newsletter goes out once a month. It's about writing, reading, music and maki
 Unoffice hours — [book a call](https://www.wearethoughtfox.com/calls/). Inspired by Matt Webb.
 
 <style>
-	.home-posts {
+	.home-selected {
 		--flow-space: var(--space-s);
 	}
 

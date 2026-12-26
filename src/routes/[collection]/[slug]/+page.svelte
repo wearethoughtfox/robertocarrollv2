@@ -1,4 +1,5 @@
 <script>
+	import { siteTitle } from '$lib/config';
 	import DefaultTemplate from '$lib/components/templates/default.svelte'
 	import WritingTemplate from '$lib/components/templates/writing.svelte'
 
@@ -14,7 +15,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.meta.title}</title>
+	<title>{data.meta.title} | {siteTitle}</title>
 	<meta data-key="description" name="description" content={data.meta.excerpt} />
 	<meta property="og:type" content="article" />
 	<meta property="og:title" content={data.meta.title} />
